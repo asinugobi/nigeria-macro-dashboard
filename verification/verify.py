@@ -26,7 +26,6 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = Path(__file__).resolve().parent / "verification_results.csv"
 BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
-PLAIN_UA = "nigeria-macro-dashboard-verify/1.0"
 TOL = 1e-4  # relative tolerance for "same number"
 
 
@@ -94,11 +93,17 @@ def main() -> int:
         "cbn.gov.ng/api/GetAllMoneyMarketIndicators")
     row(res, "Nigeria T-bill rate, %", d[:7], float(src[d]["treasuryBill"]), float(dash[d]["ng_tbill"]),
         "cbn.gov.ng/api/GetAllMoneyMarketIndicators")
-    # U.S. 3-month T-bill: recompute the monthly mean from FRED's daily file
-    text = get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3", ua=PLAIN_UA).decode()
-    daily = [(a, b) for a, b in csv.reader(io.StringIO(text)) if a[:7] == d[:7] and b not in (".", "")]
-    row(res, "U.S. 3-m T-bill, % (monthly mean of daily)", d[:7], statistics.mean(float(b) for _, b in daily),
-        float(dash[d]["us_tbill_3m"]), "fred.stlouisfed.org DTB3", f"{len(daily)} daily obs")
+    # U.S. 3-month Treasury: recompute the monthly mean from Treasury's daily file
+    us = {r["date"]: r for r in stored("us_rates")}
+    m = max(us)
+    y = m[:4]
+    text = get("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+               f"{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv").decode()
+    rows_ = list(csv.DictReader(io.StringIO(text)))
+    daily = [float(r_["3 Mo"]) for r_ in rows_
+             if r_["3 Mo"] and datetime.strptime(r_["Date"], "%m/%d/%Y").strftime("%Y-%m") == m[:7]]
+    row(res, "U.S. 3-month Treasury, % (monthly mean of daily)", m[:7], statistics.mean(daily),
+        float(us[m]["us_3m"]), "home.treasury.gov daily par yield curve", f"{len(daily)} daily obs")
 
     # 4. Reserves ---------------------------------------------------------
     raw = cbn("GetAllReserves")

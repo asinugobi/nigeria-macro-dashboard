@@ -15,7 +15,7 @@ Primary sources
     - GetAllCrudeOilPrices     crude production and exports (monthly)
 * IMF SDMX 3.0 API, CPI dataset (consumer price indices for NGA and USA, monthly)
 * IMF World Economic Outlook (WEO) via the same SDMX API (real GDP growth, annual)
-* Federal Reserve Bank of St. Louis FRED (H.15 3-month U.S. Treasury bill, daily)
+* U.S. Treasury daily par yield curve (3-month), FRED DTB3 as fallback
 """
 
 from __future__ import annotations
@@ -145,12 +145,39 @@ def fetch_rates() -> pd.DataFrame:
             "prime_lending": [_num(r["primeLending"]) for r in rows],
         }
     )
-    df = df.drop_duplicates("date", keep="last").sort_values("date").set_index("date")
-
-    us = fetch_fred("DTB3")  # 3-month T-bill, secondary market, % p.a., daily
-    us_m = us.resample("MS").mean().rename("us_tbill_3m")
-    df = df.join(us_m, how="left").reset_index()
+    df = df.drop_duplicates("date", keep="last").sort_values("date")
     return df[df["date"] >= START_DATE].reset_index(drop=True)
+
+
+TREASURY_CSV = (
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+    "daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv"
+)
+
+
+def fetch_us_rates() -> pd.DataFrame:
+    """U.S. 3-month rate, monthly average of daily data.
+
+    Primary: U.S. Treasury daily par yield curve, "3 Mo" constant-maturity yield.
+    Fallback: FRED DTB3 (Fed H.15 3-month bill, secondary market) if Treasury fails.
+    """
+    try:
+        frames = []
+        for y in range(pd.Timestamp(START_DATE).year, pd.Timestamp.today().year + 1):
+            raw = pd.read_csv(io.StringIO(_get(TREASURY_CSV.format(y=y)).text))
+            frames.append(raw[["Date", "3 Mo"]])
+        daily = pd.concat(frames)
+        daily["Date"] = pd.to_datetime(daily["Date"], format="%m/%d/%Y")
+        s = daily.dropna().set_index("Date")["3 Mo"].astype(float).sort_index()
+        source = "treasury"
+    except Exception:
+        s = fetch_fred("DTB3")
+        source = "fred_dtb3"
+    out = s.resample("MS").agg(["mean", "count"]).rename(columns={"mean": "us_3m", "count": "n_days"})
+    out = out[out["n_days"] > 0].reset_index().rename(columns={"Date": "date", "index": "date"})
+    out.columns = ["date", "us_3m", "n_days"]
+    out["source"] = source
+    return out[out["date"] >= START_DATE].reset_index(drop=True)
 
 
 # ---------------------------------------------------------------------------
@@ -280,6 +307,7 @@ FETCHERS: dict[str, Callable[[], pd.DataFrame]] = {
     "fx": fetch_fx,
     "inflation": fetch_inflation,
     "rates": fetch_rates,
+    "us_rates": fetch_us_rates,
     "reserves": fetch_reserves,
     "oil_price": fetch_oil_price,
     "oil_production": fetch_oil_production,

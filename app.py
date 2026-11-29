@@ -69,6 +69,7 @@ stamp = meta["_run"]["last_run_utc"]
 fx = load("fx", stamp)
 infl = load("inflation", stamp)
 rates = load("rates", stamp)
+us = load("us_rates", stamp)
 res = load("reserves", stamp)
 oilp = load("oil_price", stamp)
 oilq = load("oil_production", stamp)
@@ -100,7 +101,7 @@ with st.sidebar:
     if st.button("Fetch latest data now", use_container_width=True):
         from pipeline.refresh import main as run_refresh
 
-        with st.spinner("Downloading from CBN, IMF and FRED…"):
+        with st.spinner("Downloading from CBN, IMF and the U.S. Treasury…"):
             code = run_refresh()
         st.cache_data.clear()
         if code == 0:
@@ -130,8 +131,9 @@ rer["nominal_index"] = 100 * rer["ngn_per_usd_avg"] / base["ngn_per_usd_avg"].me
 rer = rer.reset_index()
 
 r = rates.set_index("date").join(infl.set_index("date")["headline_yoy"], how="left")
+r = r.join(us.set_index("date")["us_3m"], how="left")
 r["real_mpr"] = r["mpr"] - r["headline_yoy"]
-r["diff"] = r["ng_tbill"] - r["us_tbill_3m"]
+r["diff"] = r["ng_tbill"] - r["us_3m"]
 # realized naira depreciation over the following 12 months (UIP comparison)
 r = r.join(((fx_m.shift(-12) / fx_m - 1) * 100).rename("dep_fwd_12m"), how="left")
 r = r.reset_index()
@@ -285,7 +287,7 @@ with tab_dash:
     with b, card("4 · Interest parity check: rate differential vs. realized depreciation"):
         d = since(r)
         fig = base_fig(yfmt=".0f", ytitle="% per annum")
-        line(fig, d["date"], d["diff"], "NG T-bill − US 3-m T-bill", C1)
+        line(fig, d["date"], d["diff"], "NG T-bill − US 3-month Treasury", C1)
         line(fig, d["date"], d["dep_fwd_12m"], "Realized naira depreciation, next 12 months", C2)
         fig.add_hline(y=0, line=dict(color=MUTED, width=1))
         add_events(fig, start)
@@ -302,7 +304,9 @@ with tab_dash:
         last_dep = r.dropna(subset=["dep_fwd_12m"]).iloc[-1]["date"]
         caption("rates",
                 "Uncovered interest parity says i(NGN) − i(USD) ≈ expected naira depreciation. "
-                "Differential uses CBN's monthly T-bill rate and the monthly mean of FRED DTB3. "
+                "Differential = CBN's monthly T-bill rate − monthly mean of the U.S. Treasury 3-month yield "
+                f"([Treasury]({meta['us_rates']['source_page']}), latest "
+                f"{pd.Timestamp(meta['us_rates']['latest_observation']):%b %Y}). "
                 "Realized depreciation = (avg NGN/USD in month t+12 ÷ avg in month t − 1) × 100, so it "
                 f"ends 12 months before the latest FX data (last point: {last_dep:%b %Y}). "
                 "Points where the orange line is below blue = carry trade earned more than the depreciation.")
@@ -428,7 +432,7 @@ with tab_read:
 # ---------------------------------------------------------------------------
 with tab_src:
     rows = []
-    for key in ["fx", "inflation", "rates", "prices", "reserves", "oil_price", "oil_production", "gdp"]:
+    for key in ["fx", "inflation", "rates", "us_rates", "prices", "reserves", "oil_price", "oil_production", "gdp"]:
         m = meta[key]
         rows.append({
             "Dataset": m["title"], "Units": m["units"], "Frequency": m["frequency"],
@@ -445,7 +449,7 @@ with tab_src:
         "defined the same way (USD basket priced in NGN basket units), so an increase is a real depreciation."
     )
     st.subheader("Download")
-    names = {"fx": fx, "inflation": infl, "rates": rates, "reserves": res, "oil_price": oilp,
+    names = {"fx": fx, "inflation": infl, "rates": rates, "us_rates": us, "reserves": res, "oil_price": oilp,
              "oil_production": oilq, "prices": prices, "gdp": gdp}
     cols = st.columns(4)
     for i, (n, df) in enumerate(names.items()):
