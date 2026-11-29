@@ -1,0 +1,47 @@
+name: Refresh data
+
+on:
+  schedule:
+    - cron: "0 17 * * *"   # every day 17:00 UTC = 18:00 WAT, after CBN posts the day's rates
+  workflow_dispatch: {}     # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Pull sources, validate, save
+        run: python -m pipeline.refresh
+
+      - name: Spot-check against sources
+        run: python -m verification.verify
+        continue-on-error: true
+
+      - name: Commit refreshed data
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data verification/verification_results.csv
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Data refresh $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
