@@ -283,3 +283,4 @@ FRED as fallback, and it is a separate dataset so a U.S. outage can never block 
 - Refresh log: [`data/refresh_log.csv`](data/refresh_log.csv) · metadata: [`data/metadata.json`](data/metadata.json)
 - Verification results: [`verification/verification_results.csv`](verification/verification_results.csv)
 - Screenshots: [`docs/screenshots/`](docs/screenshots/)
+- PDF of this write-up: `Nigeria Country Dashboard Submission.pdf` (rebuild with `python docs/tools/build_pdf.py`, then print `docs/writeup_print.html` to PDF)

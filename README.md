@@ -8,7 +8,7 @@ and the Central Bank of Nigeria's tightening cycle?*
 
 - **Live dashboard:** https://nigeria-macro-monitor.streamlit.app
 - **Repository:** https://github.com/asinugobi/nigeria-macro-dashboard
-- **Assignment write-up (prompt, screenshots, verification):** [WRITEUP.md](WRITEUP.md)
+- **Assignment write-up (prompt, screenshots, verification):** [WRITEUP.md](WRITEUP.md) · [PDF](Nigeria%20Country%20Dashboard%20Submission.pdf)
 - **Automatic refresh:** [GitHub Actions → Refresh data](https://github.com/asinugobi/nigeria-macro-dashboard/actions/workflows/refresh.yml) (daily, 17:00 UTC / 18:00 WAT)
 
 ---

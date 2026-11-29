@@ -5,3 +5,4 @@ venv/
 .DS_Store
 .claude/
 .pytest_cache/
+docs/writeup_print.html
