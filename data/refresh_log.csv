@@ -15,3 +15,11 @@ run_utc,dataset,status,rows,latest_observation,detail
 2026-11-29T23:26:36Z,oil_production,ok,202,2026-10-01,no new data at source
 2026-11-29T23:26:36Z,prices,ok,202,2026-08-01,no new data at source
 2026-11-29T23:26:36Z,gdp,ok,22,2025-01-01,no new data at source
+2026-11-29T23:33:03Z,fx,ok,4146,2026-11-27,no new data at source
+2026-11-29T23:33:03Z,inflation,ok,202,2026-10-01,no new data at source
+2026-11-29T23:33:03Z,rates,failed,0,2026-10-01,"ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)"
+2026-11-29T23:33:03Z,reserves,ok,4146,2026-11-26,no new data at source
+2026-11-29T23:33:03Z,oil_price,ok,3976,2026-11-26,no new data at source
+2026-11-29T23:33:03Z,oil_production,ok,202,2026-10-01,no new data at source
+2026-11-29T23:33:03Z,prices,ok,202,2026-08-01,no new data at source
+2026-11-29T23:33:03Z,gdp,ok,22,2025-01-01,no new data at source
