@@ -1,20 +1,20 @@
 series,observation,source_value,dashboard_value,match,source,note,checked_at
-NGN per USD (CBN central rate),2026-12-04,1385.0655,1385.0655,✅,cbn.gov.ng/api/GetAllExchangeRates,,2026-12-05 22:53 UTC
-NGN per USD (CBN central rate),2023-06-14,632.27,632.27,✅,cbn.gov.ng/api/GetAllExchangeRates,,2026-12-05 22:53 UTC
-"Headline inflation, % y/y",2026-10,14.06,14.06,✅,cbn.gov.ng/api/GetAllInflationRates,,2026-12-05 22:53 UTC
-"Headline inflation, % y/y",2024-12,34.8,34.8,✅,cbn.gov.ng/api/GetAllInflationRates,,2026-12-05 22:53 UTC
-"Food inflation, % y/y",2026-10,19.13,19.13,✅,cbn.gov.ng/api/GetAllInflationRates,,2026-12-05 22:53 UTC
-"Monetary Policy Rate, %",2026-10,23.0,23.0,✅,cbn.gov.ng/api/GetAllMoneyMarketIndicators,,2026-12-05 22:53 UTC
-"Nigeria T-bill rate, %",2026-10,15.47,15.47,✅,cbn.gov.ng/api/GetAllMoneyMarketIndicators,,2026-12-05 22:53 UTC
-"U.S. 3-month Treasury, % (monthly mean of daily)",2026-12,4.33,4.33,✅,home.treasury.gov daily par yield curve,3 daily obs,2026-12-05 22:53 UTC
-"Gross reserves, US$ bn",2026-12-03,53.319179,53.319179,✅,cbn.gov.ng/api/GetAllReserves,,2026-12-05 22:53 UTC
-"Gross reserves, US$ bn",2024-12-31,40.877997,40.877997,✅,cbn.gov.ng/api/GetAllReserves,,2026-12-05 22:53 UTC
-"Bonny Light, US$/bbl",2026-12-04,102.45,102.45,✅,cbn.gov.ng/api/GetAllDailyCrude,,2026-12-05 22:53 UTC
-"Crude production, mbpd",2026-10,1.51,1.51,✅,cbn.gov.ng/api/GetAllCrudeOilPrices,,2026-12-05 22:53 UTC
-Nigeria CPI index (IMF),2026-08,146.3,146.3,✅,api.imf.org CPI,,2026-12-05 22:53 UTC
-U.S. CPI index (IMF),2026-08,153.62144,153.62144,✅,api.imf.org CPI,,2026-12-05 22:53 UTC
-"Real GDP growth, % (IMF WEO)",2025,4.013362,4.013362,✅,api.imf.org WEO,,2026-12-05 22:53 UTC
-"Real GDP growth, % (IMF WEO)",2020,-6.368898,-6.368898,✅,api.imf.org WEO,,2026-12-05 22:53 UTC
-"Current account, % GDP (IMF WEO)",2025,4.83289,4.83289,✅,api.imf.org WEO,,2026-12-05 22:53 UTC
-Cross-check: CBN monthly avg NGN/USD vs IMF period-average rate,2026-10,1338.9898,1338.4898,✅,api.imf.org ER (NGA.XDC_USD.PA_RT.M),difference -0.037% (tolerance ±1%),2026-12-05 22:53 UTC
-Cross-check: y/y inflation implied by IMF CPI index vs NBS headline,2026-08,15.39,15.3908,✅,NBS via CBN vs IMF CPI,difference +0.001 pp (tolerance ±0.05),2026-12-05 22:53 UTC
+NGN per USD (CBN central rate),2026-12-04,1385.0655,1385.0655,✅,cbn.gov.ng/api/GetAllExchangeRates,,2026-12-06 23:01 UTC
+NGN per USD (CBN central rate),2023-06-14,632.27,632.27,✅,cbn.gov.ng/api/GetAllExchangeRates,,2026-12-06 23:01 UTC
+"Headline inflation, % y/y",2026-10,14.06,14.06,✅,cbn.gov.ng/api/GetAllInflationRates,,2026-12-06 23:01 UTC
+"Headline inflation, % y/y",2024-12,34.8,34.8,✅,cbn.gov.ng/api/GetAllInflationRates,,2026-12-06 23:01 UTC
+"Food inflation, % y/y",2026-10,19.13,19.13,✅,cbn.gov.ng/api/GetAllInflationRates,,2026-12-06 23:01 UTC
+"Monetary Policy Rate, %",2026-10,23.0,23.0,✅,cbn.gov.ng/api/GetAllMoneyMarketIndicators,,2026-12-06 23:01 UTC
+"Nigeria T-bill rate, %",2026-10,15.47,15.47,✅,cbn.gov.ng/api/GetAllMoneyMarketIndicators,,2026-12-06 23:01 UTC
+"U.S. 3-month Treasury, % (monthly mean of daily)",2026-12,4.33,4.33,✅,home.treasury.gov daily par yield curve,3 daily obs,2026-12-06 23:01 UTC
+"Gross reserves, US$ bn",2026-12-03,53.319179,53.319179,✅,cbn.gov.ng/api/GetAllReserves,,2026-12-06 23:01 UTC
+"Gross reserves, US$ bn",2024-12-31,40.877997,40.877997,✅,cbn.gov.ng/api/GetAllReserves,,2026-12-06 23:01 UTC
+"Bonny Light, US$/bbl",2026-12-04,102.45,102.45,✅,cbn.gov.ng/api/GetAllDailyCrude,,2026-12-06 23:01 UTC
+"Crude production, mbpd",2026-10,1.51,1.51,✅,cbn.gov.ng/api/GetAllCrudeOilPrices,,2026-12-06 23:01 UTC
+Nigeria CPI index (IMF),2026-08,146.3,146.3,✅,api.imf.org CPI,,2026-12-06 23:01 UTC
+U.S. CPI index (IMF),2026-08,153.62144,153.62144,✅,api.imf.org CPI,,2026-12-06 23:01 UTC
+"Real GDP growth, % (IMF WEO)",2025,4.013362,4.013362,✅,api.imf.org WEO,,2026-12-06 23:01 UTC
+"Real GDP growth, % (IMF WEO)",2020,-6.368898,-6.368898,✅,api.imf.org WEO,,2026-12-06 23:01 UTC
+"Current account, % GDP (IMF WEO)",2025,4.83289,4.83289,✅,api.imf.org WEO,,2026-12-06 23:01 UTC
+Cross-check: CBN monthly avg NGN/USD vs IMF period-average rate,2026-10,1338.9898,1338.4898,✅,api.imf.org ER (NGA.XDC_USD.PA_RT.M),difference -0.037% (tolerance ±1%),2026-12-06 23:01 UTC
+Cross-check: y/y inflation implied by IMF CPI index vs NBS headline,2026-08,15.39,15.3908,✅,NBS via CBN vs IMF CPI,difference +0.001 pp (tolerance ±0.05),2026-12-06 23:01 UTC
