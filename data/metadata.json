@@ -1,8 +1,8 @@
 {
   "fx": {
-    "last_success_utc": "2026-12-09T02:13:39Z",
-    "latest_observation": "2026-12-08",
-    "rows": 4153,
+    "last_success_utc": "2026-12-10T06:31:00Z",
+    "latest_observation": "2026-12-09",
+    "rows": 4154,
     "title": "Official exchange rate, NGN per USD",
     "frequency": "Daily (business days)",
     "units": "Naira per 1 U.S. dollar (CBN central rate)",
@@ -10,12 +10,12 @@
     "source_page": "https://www.cbn.gov.ng/rates/ExchRateByCurrency.html",
     "api": "https://www.cbn.gov.ng/api/GetAllExchangeRates",
     "key_col": "ngn_per_usd",
-    "last_attempt_utc": "2026-12-09T02:13:39Z",
+    "last_attempt_utc": "2026-12-10T06:31:00Z",
     "last_status": "ok",
     "last_detail": "new data"
   },
   "inflation": {
-    "last_success_utc": "2026-12-09T02:13:39Z",
+    "last_success_utc": "2026-12-10T06:31:00Z",
     "latest_observation": "2026-10-01",
     "rows": 202,
     "title": "Consumer price inflation (headline, food, core)",
@@ -25,12 +25,12 @@
     "source_page": "https://www.cbn.gov.ng/rates/inflrates.html",
     "api": "https://www.cbn.gov.ng/api/GetAllInflationRates",
     "key_col": "headline_yoy",
-    "last_attempt_utc": "2026-12-09T02:13:39Z",
+    "last_attempt_utc": "2026-12-10T06:31:00Z",
     "last_status": "ok",
     "last_detail": "no new data at source"
   },
   "rates": {
-    "last_success_utc": "2026-12-09T02:13:39Z",
+    "last_success_utc": "2026-12-10T06:31:00Z",
     "latest_observation": "2026-10-01",
     "rows": 202,
     "title": "Monetary Policy Rate, T-bill and interbank rates",
@@ -40,14 +40,14 @@
     "source_page": "https://www.cbn.gov.ng/rates/mnymktind.html",
     "api": "https://www.cbn.gov.ng/api/GetAllMoneyMarketIndicators",
     "key_col": "mpr",
-    "last_attempt_utc": "2026-12-09T02:13:39Z",
+    "last_attempt_utc": "2026-12-10T06:31:00Z",
     "last_status": "ok",
     "last_detail": "no new data at source"
   },
   "reserves": {
-    "last_success_utc": "2026-12-09T02:13:39Z",
-    "latest_observation": "2026-12-07",
-    "rows": 4153,
+    "last_success_utc": "2026-12-10T06:31:00Z",
+    "latest_observation": "2026-12-08",
+    "rows": 4154,
     "title": "Gross external reserves",
     "frequency": "Daily (business days)",
     "units": "U.S. dollars, billions",
@@ -55,12 +55,12 @@
     "source_page": "https://www.cbn.gov.ng/IntOps/Reserve.html",
     "api": "https://www.cbn.gov.ng/api/GetAllReserves",
     "key_col": "gross_usd_bn",
-    "last_attempt_utc": "2026-12-09T02:13:39Z",
+    "last_attempt_utc": "2026-12-10T06:31:00Z",
     "last_status": "ok",
     "last_detail": "new data"
   },
   "oil_price": {
-    "last_success_utc": "2026-12-09T02:13:39Z",
+    "last_success_utc": "2026-12-10T06:31:00Z",
     "latest_observation": "2026-12-04",
     "rows": 3982,
     "title": "Bonny Light crude oil price",
@@ -70,12 +70,12 @@
     "source_page": "https://www.cbn.gov.ng/rates/DailyCrude.html",
     "api": "https://www.cbn.gov.ng/api/GetAllDailyCrude",
     "key_col": "bonny_light_usd",
-    "last_attempt_utc": "2026-12-09T02:13:39Z",
+    "last_attempt_utc": "2026-12-10T06:31:00Z",
     "last_status": "ok",
     "last_detail": "no new data at source"
   },
   "oil_production": {
-    "last_success_utc": "2026-12-09T02:13:39Z",
+    "last_success_utc": "2026-12-10T06:31:00Z",
     "latest_observation": "2026-10-01",
     "rows": 202,
     "title": "Crude oil production and exports",
@@ -85,12 +85,12 @@
     "source_page": "https://www.cbn.gov.ng/rates/crudeoil.html",
     "api": "https://www.cbn.gov.ng/api/GetAllCrudeOilPrices",
     "key_col": "production_mbpd",
-    "last_attempt_utc": "2026-12-09T02:13:39Z",
+    "last_attempt_utc": "2026-12-10T06:31:00Z",
     "last_status": "ok",
     "last_detail": "no new data at source"
   },
   "prices": {
-    "last_success_utc": "2026-12-09T02:13:39Z",
+    "last_success_utc": "2026-12-10T06:31:00Z",
     "latest_observation": "2026-08-01",
     "rows": 202,
     "cpi_link_factor": 1.00003,
@@ -101,12 +101,12 @@
     "source_page": "https://data.imf.org/en/datasets/IMF.STA:CPI",
     "api": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/CPI/+/NGA.CPI._T.IX.M",
     "key_col": "cpi_nga_imf",
-    "last_attempt_utc": "2026-12-09T02:13:39Z",
+    "last_attempt_utc": "2026-12-10T06:31:00Z",
     "last_status": "ok",
     "last_detail": "no new data at source"
   },
   "gdp": {
-    "last_success_utc": "2026-12-09T02:13:39Z",
+    "last_success_utc": "2026-12-10T06:31:00Z",
     "latest_observation": "2025-01-01",
     "rows": 22,
     "title": "Real GDP growth and current account balance",
@@ -116,18 +116,18 @@
     "source_page": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/NGA",
     "api": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/NGA.NGDP_RPCH.A",
     "key_col": "real_gdp_growth",
-    "last_attempt_utc": "2026-12-09T02:13:39Z",
+    "last_attempt_utc": "2026-12-10T06:31:00Z",
     "last_status": "ok",
     "last_detail": "no new data at source"
   },
   "_run": {
-    "last_run_utc": "2026-12-09T02:13:39Z",
-    "last_full_success_utc": "2026-12-09T02:13:39Z",
+    "last_run_utc": "2026-12-10T06:31:00Z",
+    "last_full_success_utc": "2026-12-10T06:31:00Z",
     "datasets_ok": 9,
     "datasets_total": 9
   },
   "us_rates": {
-    "last_success_utc": "2026-12-09T02:13:39Z",
+    "last_success_utc": "2026-12-10T06:31:00Z",
     "latest_observation": "2026-12-01",
     "rows": 204,
     "title": "U.S. 3-month Treasury yield",
@@ -137,7 +137,7 @@
     "source_page": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
     "api": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/<year>/all?type=daily_treasury_yield_curve",
     "key_col": "us_3m",
-    "last_attempt_utc": "2026-12-09T02:13:39Z",
+    "last_attempt_utc": "2026-12-10T06:31:00Z",
     "last_status": "ok",
     "last_detail": "new data"
   }
