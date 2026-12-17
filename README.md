@@ -135,3 +135,9 @@ tests/                       unit tests for the transformations
   is updated in April and October.
 - The CBN T-bill rate is CBN's monthly money-market figure; the U.S. rate is the Treasury 3-month par (bond-equivalent)
   yield, so the differential is approximate.
+
+## License
+
+Copyright (c) 2026 Obinna Charles Asinugo. All rights reserved.
+
+This is proprietary software. No permission is granted to copy, modify, distribute or use it without written permission. See [LICENSE](LICENSE).
